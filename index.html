@@ -114,7 +114,6 @@
       padding: 12px 16px;
     }
 
-    /* Collapsible Queue Box */
     .queue-panel {
       background: var(--queue-bg);
       border: 1px solid var(--accent-dark);
@@ -344,7 +343,6 @@
   </header>
 
   <div class="container">
-    <!-- Collapsible Queue Box -->
     <section class="queue-panel">
       <div class="queue-header" onclick="toggleQueuePanel()">
         <div class="queue-title">
@@ -411,10 +409,11 @@
       }
 
       if (isQueueCollapsed) toggleQueuePanel();
-}
-function removeFromQueue(queueIndex) {
-localQueue.splice(queueIndex, 1);
-saveQueue();
+    }
+
+    function removeFromQueue(queueIndex) {
+      localQueue.splice(queueIndex, 1);
+      saveQueue();
 renderQueueBox();
 renderBrowse(false);
 }
@@ -430,7 +429,8 @@ renderQueueBox();
 function getDecade(yearStr) {
 const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
 if (!match) return '';
-return ${Math.floor(parseInt(match[1], 10) / 10) * 10}s;
+const decadeStart = Math.floor(parseInt(match[1], 10) / 10) * 10;
+return decadeStart + 's';
 }
 function populateDropdowns(songs) {
 const decades = [...new Set(songs.map(s => getDecade(s.year)).filter(Boolean))].sort();
@@ -454,7 +454,7 @@ if (selectedGenre && (song.genre || '').trim() !== selectedGenre) return false;
 if (selectedDuet === 'duet' && !song.duet) return false;
 if (selectedDuet === 'solo' && song.duet) return false;
 if (query) {
-const haystack = ${song.title} ${song.artist} ${song.year || ''}.toLowerCase();
+const haystack = (song.title + ' ' + song.artist + ' ' + (song.year || '')).toLowerCase();
 if (!haystack.includes(query)) return false;
 }
 return true;
@@ -472,33 +472,60 @@ return String(str || '')
 function renderQueueBox() {
 queueCountEl.textContent = localQueue.length;
 if (localQueue.length === 0) {
-queueBodyEl.innerHTML = <div class="queue-empty">Queue is empty. Tap <strong>+ Queue</strong> on any song below!</div>;
+queueBodyEl.innerHTML = 'Queue is empty. Tap + Queue on any song below!';
 return;
 }
-queueBodyEl.innerHTML = localQueue.map((item, idx) => <div class="queue-item"> <div class="song-info"> <div class="song-title">${idx + 1}. ${escapeHtml(item.title)}</div> <div class="song-artist">${escapeHtml(item.artist)}</div> <div class="song-meta"> ${item.year ?${escapeHtml(item.year)}: ''} ${item.duet ?Duet: ''} </div> </div> <div class="queue-controls"> <button class="icon-btn" onclick="moveQueueItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">▲</button> <button class="icon-btn" onclick="moveQueueItem(${idx}, 1)" ${idx === localQueue.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button> <button class="icon-btn remove" onclick="removeFromQueue(${idx})" aria-label="Remove song">✕</button> </div> </div>).join('');
+queueBodyEl.innerHTML = localQueue.map((item, idx) => {
+const yearBadge = item.year ? '' + escapeHtml(item.year) + '' : '';
+const duetBadge = item.duet ? 'Duet' : '';
+return (
+'' +
+'' +
+'' + (idx + 1) + '. ' + escapeHtml(item.title) + '' +
+'' + escapeHtml(item.artist) + '' +
+'' + yearBadge + duetBadge + '' +
+'' +
+'' +
+'<button class="icon-btn" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Move up">▲' +
+'<button class="icon-btn" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === localQueue.length - 1 ? 'disabled' : '') + ' aria-label="Move down">▼' +
+'✕' +
+'' +
+''
+);
+}).join('');
 }
 function renderBrowse(resetScroll) {
-resultCountEl.textContent = ${filteredSongs.length.toLocaleString()} songs;
+resultCountEl.textContent = filteredSongs.length.toLocaleString() + ' songs';
 if (filteredSongs.length === 0) {
-songListEl.innerHTML = <div class="empty-state">No matching songs found.</div>;
+songListEl.innerHTML = 'No matching songs found.';
 loadMoreBtn.style.display = 'none';
 return;
 }
-const queuedSet = new Set(localQueue.map(q => ${q.artist}:::${q.title}.toLowerCase()));
+const queuedSet = new Set(localQueue.map(q => (q.artist + ':::' + q.title).toLowerCase()));
 const slice = filteredSongs.slice(0, renderLimit);
 songListEl.innerHTML = slice.map((song, idx) => {
-const isQueued = queuedSet.has(${song.artist}:::${song.title}.toLowerCase());
-const badges = [];
-if (song.year) badges.push(<span class="badge">${escapeHtml(song.year)}</span>);
-if (song.language) badges.push(<span class="badge">${escapeHtml(song.language)}</span>);
-if (song.genre) badges.push(<span class="badge">${escapeHtml(song.genre)}</span>);
-if (song.duet) badges.push(<span class="badge duet">Duet</span>);
-return <div class="song-card"> <div class="song-info"> <div class="song-title">${escapeHtml(song.title)}</div> <div class="song-artist">${escapeHtml(song.artist)}</div> ${badges.length ?${badges.join('')}: ''} </div> <button class="add-btn ${isQueued ? 'in-queue' : ''}" onclick="addToQueue(${idx})"> ${isQueued ? '★ Queued' : '+ Queue'} </button> </div>;
+const isQueued = queuedSet.has((song.artist + ':::' + song.title).toLowerCase());
+let badgesHtml = '';
+if (song.year) badgesHtml += '' + escapeHtml(song.year) + '';
+if (song.language) badgesHtml += '' + escapeHtml(song.language) + '';
+if (song.genre) badgesHtml += '' + escapeHtml(song.genre) + '';
+if (song.duet) badgesHtml += 'Duet';
+return (
+'' +
+'' +
+'' + escapeHtml(song.title) + '' +
+'' + escapeHtml(song.artist) + '' +
+(badgesHtml ? '' + badgesHtml + '' : '') +
+'' +
+'' +
+(isQueued ? '★ Queued' : '+ Queue') +
+'' +
+''
+);
 }).join('');
 loadMoreBtn.style.display = filteredSongs.length > renderLimit ? 'block' : 'none';
 if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
 }
-// Event listeners
 searchInput.addEventListener('input', applyFilters);
 clearSearch.addEventListener('click', () => {
 searchInput.value = '';
@@ -513,11 +540,10 @@ loadMoreBtn.addEventListener('click', () => {
 renderLimit += 100;
 renderBrowse(false);
 });
-// Render saved queue immediately, then load songs.json
 renderQueueBox();
-fetch(songs.json?v=${Date.now()})
+fetch('songs.json?v=' + Date.now())
 .then(res => {
-if (!res.ok) throw new Error(HTTP ${res.status});
+if (!res.ok) throw new Error('HTTP ' + res.status);
 return res.json();
 })
 .then(data => {
@@ -527,6 +553,6 @@ applyFilters();
 })
 .catch(err => {
 resultCountEl.textContent = 'Error';
-songListEl.innerHTML = <div class="empty-state">Could not load <strong>songs.json</strong> (${escapeHtml(err.message)}). Make sure <code>songs.json</code> is in the same GitHub folder as <code>index.html</code>.</div>;
+songListEl.innerHTML = 'Could not load songs.json (' + escapeHtml(err.message) + '). Make sure songs.json is in the same GitHub folder as index.html.';
 console.error(err);
 });
