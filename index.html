@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Karaoke Songbook</title>
+  <title>Karaoke Songbook &amp; Live Queue</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -54,9 +54,14 @@
       font-weight: 700;
     }
 
-    .stats {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .singer-pill {
+      font-size: 0.8rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .search-box {
@@ -186,6 +191,24 @@
       padding: 14px 8px;
     }
 
+    .stats-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      color: #4ade80;
+    }
+
+    .sync-status.offline {
+      color: var(--star);
+    }
+
     .song-list {
       display: flex;
       flex-direction: column;
@@ -244,6 +267,12 @@
     .badge.duet {
       background: rgba(56, 189, 248, 0.2);
       color: var(--accent);
+      font-weight: 600;
+    }
+
+    .badge.singer {
+      background: rgba(250, 204, 21, 0.15);
+      color: var(--star);
       font-weight: 600;
     }
 
@@ -322,7 +351,7 @@
   <header>
     <div class="top-bar">
       <h1>🎤 Karaoke Songbook</h1>
-      <span class="stats" id="resultCount">Loading...</span>
+      <button class="singer-pill" id="singerPill" onclick="changeSingerName()">Singer: Guest</button>
     </div>
 
     <div class="search-box">
@@ -346,7 +375,7 @@
     <section class="queue-panel">
       <div class="queue-header" onclick="toggleQueuePanel()">
         <div class="queue-title">
-          <span>📋 My Queue</span>
+          <span>📋 Live Party Queue</span>
           <span class="queue-badge" id="queueCount">0</span>
         </div>
         <span class="queue-toggle-icon" id="queueToggleLabel">Hide ▲</span>
@@ -356,16 +385,41 @@
       </div>
     </section>
 
+    <div class="stats-bar">
+      <span id="statsText">Loading songs...</span>
+      <span class="sync-status offline" id="syncStatus">● Setup Firebase</span>
+    </div>
+
     <main class="song-list" id="songList"></main>
     <button class="load-more" id="loadMoreBtn" style="display: none;">Show More Songs</button>
   </div>
 
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
   <script>
+    // =========================================================
+    // PASTE YOUR FIREBASE CONFIG HERE:
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    // =========================================================
+
     let allSongs = [];
     let filteredSongs = [];
-    let localQueue = JSON.parse(localStorage.getItem('karaokeLocalQueue') || '[]');
+    let sharedQueue = [];
     let renderLimit = 100;
     let isQueueCollapsed = false;
+    let singerName = localStorage.getItem('karaokeSingerName') || '';
+    let queueRef = null;
 
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
@@ -374,11 +428,39 @@
     const genreFilter = document.getElementById('genreFilter');
     const duetFilter = document.getElementById('duetFilter');
     const songListEl = document.getElementById('songList');
-    const resultCountEl = document.getElementById('resultCount');
+    const statsTextEl = document.getElementById('statsText');
+    const syncStatusEl = document.getElementById('syncStatus');
     const queueCountEl = document.getElementById('queueCount');
     const queueBodyEl = document.getElementById('queueBody');
     const queueToggleLabelEl = document.getElementById('queueToggleLabel');
+    const singerPillEl = document.getElementById('singerPill');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+    // Safely initialize Firebase without crashing the songbook if config isn't pasted yet
+    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_");
+    if (isFirebaseConfigured) {
+      try {
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+        queueRef = db.ref('partyQueue');
+        syncStatusEl.textContent = '● Live Sync Ready';
+        syncStatusEl.classList.remove('offline');
+
+        queueRef.on('value', (snapshot) => {
+          const data = snapshot.val() || {};
+          sharedQueue = Object.entries(data)
+            .map(([key, item]) => ({ key, ...item }))
+            .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+          queueCountEl.textContent = sharedQueue.length;
+          renderQueueBox();
+          renderBrowse(false);
+        });
+      } catch (e) {
+        console.error('Firebase init error:', e);
+        syncStatusEl.textContent = '● Firebase Error';
+      }
+    }
 
     function toggleQueuePanel() {
       isQueueCollapsed = !isQueueCollapsed;
@@ -386,55 +468,77 @@
       queueToggleLabelEl.textContent = isQueueCollapsed ? 'Show ▼' : 'Hide ▲';
     }
 
-    function saveQueue() {
-      localStorage.setItem('karaokeLocalQueue', JSON.stringify(localQueue));
-      queueCountEl.textContent = localQueue.length;
+    function updateSingerUI() {
+      singerPillEl.textContent = singerName ? 'Singer: ' + singerName + ' ✎' : 'Set Your Name ✎';
+    }
+
+    function ensureSingerName() {
+      if (!singerName) {
+        const entered = prompt("Enter your first name so everyone knows who's singing:");
+        if (entered && entered.trim()) {
+          singerName = entered.trim();
+          localStorage.setItem('karaokeSingerName', singerName);
+          updateSingerUI();
+        }
+      }
+      return singerName || 'Guest';
+    }
+
+    function changeSingerName() {
+      const entered = prompt("Enter your name:", singerName);
+      if (entered !== null && entered.trim()) {
+        singerName = entered.trim();
+        localStorage.setItem('karaokeSingerName', singerName);
+        updateSingerUI();
+      }
     }
 
     function addToQueue(index) {
       const song = filteredSongs[index];
       if (!song) return;
 
-      const exists = localQueue.some(q => q.artist === song.artist && q.title === song.title);
-      if (!exists) {
-        localQueue.push({
-          title: song.title,
-          artist: song.artist,
-          year: song.year || '',
-          duet: !!song.duet
-        });
-        saveQueue();
-        renderQueueBox();
-        renderBrowse(false);
+      if (!queueRef) {
+        alert("Paste your Firebase config into index.html first to enable live shared queueing.");
+        return;
       }
+
+      const singer = ensureSingerName();
+      const maxOrder = sharedQueue.reduce((max, item) => Math.max(max, item.order || 0), 0);
+
+      queueRef.push({
+        title: song.title,
+        artist: song.artist,
+        year: song.year || '',
+        duet: !!song.duet,
+        singer: singer,
+        order: maxOrder + 100
+      });
 
       if (isQueueCollapsed) toggleQueuePanel();
     }
 
-    function removeFromQueue(queueIndex) {
-      localQueue.splice(queueIndex, 1);
-      saveQueue();
-      renderQueueBox();
-      renderBrowse(false);
+    function removeFromQueue(key) {
+      if (queueRef) queueRef.child(key).remove();
     }
 
     function moveQueueItem(index, direction) {
+      if (!queueRef) return;
       const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= localQueue.length) return;
+      if (targetIndex < 0 || targetIndex >= sharedQueue.length) return;
 
-      const temp = localQueue[index];
-      localQueue[index] = localQueue[targetIndex];
-      localQueue[targetIndex] = temp;
+      const currentItem = sharedQueue[index];
+      const swapItem = sharedQueue[targetIndex];
 
-      saveQueue();
-      renderQueueBox();
+      const updates = {};
+      updates[currentItem.key + '/order'] = swapItem.order;
+      updates[swapItem.key + '/order'] = currentItem.order;
+      queueRef.update(updates);
     }
 
     function getDecade(yearStr) {
       const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
       if (!match) return '';
-      const decadeStart = Math.floor(parseInt(match[1], 10) / 10) * 10;
-      return decadeStart + 's';
+      return (Math.floor(parseInt(match[1], 10) / 10) * 10) + 's';
     }
 
     function populateDropdowns(songs) {
@@ -483,27 +587,29 @@
     }
 
     function renderQueueBox() {
-      queueCountEl.textContent = localQueue.length;
+      queueCountEl.textContent = sharedQueue.length;
 
-      if (localQueue.length === 0) {
+      if (sharedQueue.length === 0) {
         queueBodyEl.innerHTML = '<div class="queue-empty">Queue is empty. Tap <strong>+ Queue</strong> on any song below!</div>';
         return;
       }
 
-      queueBodyEl.innerHTML = localQueue.map((item, idx) => {
-        const yearBadge = item.year ? '<span class="badge">' + escapeHtml(item.year) + '</span>' : '';
+      queueBodyEl.innerHTML = sharedQueue.map((item, idx) => {
         const duetBadge = item.duet ? '<span class="badge duet">Duet</span>' : '';
         return (
           '<div class="queue-item">' +
             '<div class="song-info">' +
               '<div class="song-title">' + (idx + 1) + '. ' + escapeHtml(item.title) + '</div>' +
               '<div class="song-artist">' + escapeHtml(item.artist) + '</div>' +
-              '<div class="song-meta">' + yearBadge + duetBadge + '</div>' +
+              '<div class="song-meta">' +
+                '<span class="badge singer">🎤 ' + escapeHtml(item.singer || 'Guest') + '</span>' +
+                duetBadge +
+              '</div>' +
             '</div>' +
             '<div class="queue-controls">' +
               '<button class="icon-btn" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Move up">▲</button>' +
-              '<button class="icon-btn" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === localQueue.length - 1 ? 'disabled' : '') + ' aria-label="Move down">▼</button>' +
-              '<button class="icon-btn remove" onclick="removeFromQueue(' + idx + ')" aria-label="Remove song">✕</button>' +
+              '<button class="icon-btn" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === sharedQueue.length - 1 ? 'disabled' : '') + ' aria-label="Move down">▼</button>' +
+              '<button class="icon-btn remove" onclick="removeFromQueue('' + item.key + '')" aria-label="Remove song">✕</button>' +
             '</div>' +
           '</div>'
         );
@@ -511,7 +617,7 @@
     }
 
     function renderBrowse(resetScroll) {
-      resultCountEl.textContent = filteredSongs.length.toLocaleString() + ' songs';
+      statsTextEl.textContent = 'Showing ' + filteredSongs.length.toLocaleString() + ' of ' + allSongs.length.toLocaleString() + ' songs';
 
       if (filteredSongs.length === 0) {
         songListEl.innerHTML = '<div class="empty-state">No matching songs found.</div>';
@@ -519,7 +625,7 @@
         return;
       }
 
-      const queuedSet = new Set(localQueue.map(q => (q.artist + ':::' + q.title).toLowerCase()));
+      const queuedSet = new Set(sharedQueue.map(q => (q.artist + ':::' + q.title).toLowerCase()));
       const slice = filteredSongs.slice(0, renderLimit);
 
       songListEl.innerHTML = slice.map((song, idx) => {
@@ -548,6 +654,8 @@
       if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+    updateSingerUI();
+    renderQueueBox();
     searchInput.addEventListener('input', applyFilters);
     clearSearch.addEventListener('click', () => {
       searchInput.value = '';
@@ -563,8 +671,6 @@
       renderBrowse(false);
     });
 
-    renderQueueBox();
-
     fetch('songs.json?v=' + Date.now())
       .then(res => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -576,8 +682,7 @@
         applyFilters();
       })
       .catch(err => {
-        resultCountEl.textContent = 'Error';
-        songListEl.innerHTML = '<div class="empty-state">Could not load <strong>songs.json</strong> (' + escapeHtml(err.message) + '). Make sure <code>songs.json</code> is in the same GitHub folder as <code>index.html</code>.</div>';
+        statsTextEl.textContent = 'Error loading songs.json (' + err.message + ')';
         console.error(err);
       });
   </script>
