@@ -172,8 +172,9 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
+      padding: 9px 12px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
@@ -195,38 +196,11 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 12px 14px;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 12px;
-    }
-
-    .cover-wrap {
-      width: 56px;
-      height: 56px;
-      border-radius: 8px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      color: var(--muted);
-    }
-
-    .cover-wrap.small {
-      width: 44px;
-      height: 44px;
-      font-size: 1.1rem;
-    }
-
-    .cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
 
     .song-info {
@@ -235,7 +209,7 @@
     }
 
     .song-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -244,7 +218,7 @@
     }
 
     .song-artist {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--accent);
       margin-top: 2px;
       white-space: nowrap;
@@ -255,13 +229,13 @@
     .song-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
       margin-top: 5px;
     }
 
     .badge {
-      font-size: 0.72rem;
-      padding: 1px 7px;
+      font-size: 0.75rem;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.15);
       color: var(--muted);
@@ -278,12 +252,11 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .add-btn.in-queue {
@@ -295,8 +268,7 @@
     .queue-controls {
       display: flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
+      gap: 5px;
     }
 
     .icon-btn {
@@ -304,9 +276,9 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      width: 28px;
-      height: 28px;
-      font-size: 0.8rem;
+      width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -429,8 +401,7 @@
           title: song.title,
           artist: song.artist,
           year: song.year || '',
-          duet: !!song.duet,
-          cover: song.cover || ''
+          duet: !!song.duet
         });
         saveQueue();
         renderQueueBox();
@@ -511,18 +482,6 @@
         .replace(/"/g, '&quot;');
     }
 
-    function renderCoverHtml(coverPath, isSmall) {
-      const cls = isSmall ? 'cover-wrap small' : 'cover-wrap';
-      if (!coverPath) {
-        return '<div class="' + cls + '">🎵</div>';
-      }
-      return (
-        '<div class="' + cls + '">' +
-          '<img src="' + escapeHtml(coverPath) + '" loading="lazy" alt="" onerror="this.parentNode.textContent='🎵'" />' +
-        '</div>'
-      );
-    }
-
     function renderQueueBox() {
       queueCountEl.textContent = localQueue.length;
 
@@ -536,7 +495,6 @@
         const duetBadge = item.duet ? '<span class="badge duet">Duet</span>' : '';
         return (
           '<div class="queue-item">' +
-            renderCoverHtml(item.cover, true) +
             '<div class="song-info">' +
               '<div class="song-title">' + (idx + 1) + '. ' + escapeHtml(item.title) + '</div>' +
               '<div class="song-artist">' + escapeHtml(item.artist) + '</div>' +
@@ -574,7 +532,6 @@
 
         return (
           '<div class="song-card">' +
-            renderCoverHtml(song.cover, false) +
             '<div class="song-info">' +
               '<div class="song-title">' + escapeHtml(song.title) + '</div>' +
               '<div class="song-artist">' + escapeHtml(song.artist) + '</div>' +
