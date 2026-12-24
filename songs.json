@@ -424,6 +424,14 @@
         "duet":  false
     },
     {
+        "title":  "When I Kissed the Teacher",
+        "artist":  "ABBA",
+        "genre":  "Pop",
+        "year":  "1976",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "All Of My Heart",
         "artist":  "ABC",
         "genre":  "",
@@ -540,6 +548,14 @@
         "artist":  "Ace of Base",
         "genre":  "Pop",
         "year":  "1995",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Don\u0027t turn around",
+        "artist":  "Ace of Base",
+        "genre":  "Dance",
+        "year":  "1993",
         "language":  "English",
         "duet":  false
     },
@@ -716,6 +732,14 @@
         "artist":  "Adele",
         "genre":  "Soft Rock",
         "year":  "2016",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "When we were young",
+        "artist":  "Adele",
+        "genre":  "Pop",
+        "year":  "2015",
         "language":  "English",
         "duet":  false
     },
@@ -936,6 +960,14 @@
         "duet":  false
     },
     {
+        "title":  "Darkside",
+        "artist":  "Alan Walker ft. Au_Ra and Tomine Harket",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "On my way",
         "artist":  "Alan Walker, Sabrina Carpenter and Farruko",
         "genre":  "Pop",
@@ -1092,6 +1124,14 @@
         "artist":  "Alice Cooper",
         "genre":  "Hard Rock",
         "year":  "1972",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Better off alone",
+        "artist":  "Alice Deejay",
+        "genre":  "Eurodance",
+        "year":  "1999",
         "language":  "English",
         "duet":  false
     },
@@ -1544,10 +1584,34 @@
         "duet":  false
     },
     {
+        "title":  "7 Rings",
+        "artist":  "Ariana Grande",
+        "genre":  "",
+        "year":  "2019",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Dangerous Woman",
         "artist":  "Ariana Grande",
         "genre":  "Pop",
         "year":  "2016",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "God is a woman",
+        "artist":  "Ariana Grande",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Imagine",
+        "artist":  "Ariana Grande",
+        "genre":  "",
+        "year":  "2019",
         "language":  "English",
         "duet":  false
     },
@@ -1560,10 +1624,26 @@
         "duet":  false
     },
     {
+        "title":  "No tears left to cry",
+        "artist":  "Ariana Grande",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "petal",
         "artist":  "Ariana Grande",
         "genre":  "",
         "year":  "2026",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Thank u, next",
+        "artist":  "Ariana Grande",
+        "genre":  "",
+        "year":  "2018",
         "language":  "English",
         "duet":  false
     },
@@ -1896,6 +1976,14 @@
         "duet":  false
     },
     {
+        "title":  "Keep Holding On",
+        "artist":  "Avril Lavigne",
+        "genre":  "",
+        "year":  "2007",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "My Happy Ending",
         "artist":  "Avril Lavigne",
         "genre":  "Pop",
@@ -2109,6 +2197,14 @@
         "genre":  "",
         "year":  "2023",
         "language":  "Spanish",
+        "duet":  false
+    },
+    {
+        "title":  "Yo perreo sola",
+        "artist":  "Bad Bunny",
+        "genre":  "",
+        "year":  "2020",
+        "language":  "Español",
         "duet":  false
     },
     {
@@ -2345,6 +2441,14 @@
     },
     {
         "title":  "Boten Anna",
+        "artist":  "Basshunter",
+        "genre":  "",
+        "year":  "2006",
+        "language":  "Swedish",
+        "duet":  false
+    },
+    {
+        "title":  "DotA",
         "artist":  "Basshunter",
         "genre":  "",
         "year":  "2006",
@@ -2792,6 +2896,14 @@
         "duet":  false
     },
     {
+        "title":  "Formation",
+        "artist":  "Beyoncé",
+        "genre":  "R\u0026B",
+        "year":  "2016",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Halo",
         "artist":  "Beyoncé",
         "genre":  "",
@@ -2984,6 +3096,14 @@
         "duet":  false
     },
     {
+        "title":  "All the good girls go to Hell",
+        "artist":  "Billie Eilish",
+        "genre":  "Pop",
+        "year":  "2019",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Bad Guy",
         "artist":  "Billie Eilish",
         "genre":  "",
@@ -3024,6 +3144,14 @@
         "duet":  false
     },
     {
+        "title":  "COPYCAT",
+        "artist":  "Billie Eilish",
+        "genre":  "",
+        "year":  "2017",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "everything i wanted",
         "artist":  "Billie Eilish",
         "genre":  "",
@@ -3044,6 +3172,14 @@
         "artist":  "Billie Eilish",
         "genre":  "",
         "year":  "2019",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "idontwannabeyouanymore",
+        "artist":  "Billie Eilish",
+        "genre":  "",
+        "year":  "2017",
         "language":  "English",
         "duet":  false
     },
@@ -3072,6 +3208,14 @@
         "duet":  false
     },
     {
+        "title":  "Ocean Eyes",
+        "artist":  "Billie Eilish",
+        "genre":  "",
+        "year":  "2016",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Therefore I Am",
         "artist":  "Billie Eilish",
         "genre":  "",
@@ -3088,6 +3232,14 @@
         "duet":  false
     },
     {
+        "title":  "when the party\u0027s over",
+        "artist":  "Billie Eilish",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Wildflower",
         "artist":  "Billie Eilish",
         "genre":  "Pop",
@@ -3100,6 +3252,14 @@
         "artist":  "Billie Eilish",
         "genre":  "",
         "year":  "2021",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "lovely",
+        "artist":  "Billie Eilish, Khalid",
+        "genre":  "Other",
+        "year":  "2018",
         "language":  "English",
         "duet":  false
     },
@@ -3624,6 +3784,14 @@
         "duet":  false
     },
     {
+        "title":  "Country House",
+        "artist":  "Blur",
+        "genre":  "Rock",
+        "year":  "1995",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "For Tomorrow",
         "artist":  "Blur",
         "genre":  "Britpop",
@@ -4020,6 +4188,14 @@
         "artist":  "Boney M.",
         "genre":  "Disco",
         "year":  "1977",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Rasputin",
+        "artist":  "Boney M.",
+        "genre":  "",
+        "year":  "1978",
         "language":  "English",
         "duet":  false
     },
@@ -4456,6 +4632,14 @@
         "duet":  false
     },
     {
+        "title":  "The way it is",
+        "artist":  "Bruce Hornsby \u0026 The Range",
+        "genre":  "",
+        "year":  "1986",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Born In The U.S.A.",
         "artist":  "Bruce Springsteen",
         "genre":  "Rock",
@@ -4768,11 +4952,35 @@
         "duet":  false
     },
     {
+        "title":  "Blood Sweat \u0026 Tears",
+        "artist":  "BTS",
+        "genre":  "Kpop",
+        "year":  "2016",
+        "language":  "Korean",
+        "duet":  false
+    },
+    {
+        "title":  "Boy In Luv",
+        "artist":  "BTS",
+        "genre":  "Kpop",
+        "year":  "2012",
+        "language":  "Korean",
+        "duet":  false
+    },
+    {
         "title":  "Butter",
         "artist":  "BTS",
         "genre":  "",
         "year":  "2021",
         "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "DOPE",
+        "artist":  "BTS",
+        "genre":  "Kpop",
+        "year":  "2015",
+        "language":  "Korean",
         "duet":  false
     },
     {
@@ -4904,6 +5112,14 @@
         "duet":  false
     },
     {
+        "title":  "Summer",
+        "artist":  "Calvin Harris",
+        "genre":  "Pop",
+        "year":  "2014",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Thinking about you",
         "artist":  "Calvin Harris feat. Ayah Marar",
         "genre":  "Electro House",
@@ -4960,7 +5176,23 @@
         "duet":  false
     },
     {
+        "title":  "Consequences (orchestra)",
+        "artist":  "Camila Cabello",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Never be the same",
+        "artist":  "Camila Cabello",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Real friends",
         "artist":  "Camila Cabello",
         "genre":  "",
         "year":  "2018",
@@ -4996,6 +5228,14 @@
         "artist":  "Captain \u0026 Tennille",
         "genre":  "",
         "year":  "1974",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Please me",
+        "artist":  "Cardi B \u0026 Bruno Mars",
+        "genre":  "",
+        "year":  "2019",
         "language":  "English",
         "duet":  false
     },
@@ -5528,6 +5768,14 @@
         "duet":  false
     },
     {
+        "title":  "If You Leave Me Now",
+        "artist":  "Chicago",
+        "genre":  "Rock",
+        "year":  "1976",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Feels Like Summer",
         "artist":  "Childish Gambino",
         "genre":  "R\u0026B",
@@ -5620,6 +5868,22 @@
         "artist":  "Chris Norman \u0026 Suzi Quatro",
         "genre":  "Pop",
         "year":  "1978",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "On The Beach",
+        "artist":  "Chris Rea",
+        "genre":  "Pop",
+        "year":  "1986",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "The Road to Hell",
+        "artist":  "Chris Rea",
+        "genre":  "Pop",
+        "year":  "1989",
         "language":  "English",
         "duet":  false
     },
@@ -6568,6 +6832,14 @@
         "duet":  false
     },
     {
+        "title":  "China Girl",
+        "artist":  "David Bowie",
+        "genre":  "Pop",
+        "year":  "1983",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Fame",
         "artist":  "David Bowie",
         "genre":  "Rock",
@@ -7020,6 +7292,30 @@
         "artist":  "Def Leppard",
         "genre":  "Power Ballad",
         "year":  "1983",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Back to School (Mini Maggit)",
+        "artist":  "Deftones",
+        "genre":  "Alternative metal",
+        "year":  "2001",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Be Quiet and Drive (Far Away)",
+        "artist":  "Deftones",
+        "genre":  "Alternative metal",
+        "year":  "1998",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Change (In the House of Flies)",
+        "artist":  "Deftones",
+        "genre":  "Alternative metal",
+        "year":  "2000",
         "language":  "English",
         "duet":  false
     },
@@ -7696,6 +7992,22 @@
         "duet":  false
     },
     {
+        "title":  "The captain of her heart",
+        "artist":  "Double",
+        "genre":  "General Pop Vocal",
+        "year":  "1985",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Please don\u0027t go",
+        "artist":  "Double You",
+        "genre":  "Dance",
+        "year":  "1992",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "I Need A Doctor",
         "artist":  "Dr. Dre feat. Eminem \u0026 Skylar Grey",
         "genre":  "",
@@ -7796,6 +8108,14 @@
         "artist":  "Dream Theater",
         "genre":  "Metal Progresivo",
         "year":  "1992",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Don\u0027t Start Now",
+        "artist":  "Dua Lipa",
+        "genre":  "Pop",
+        "year":  "2019",
         "language":  "English",
         "duet":  false
     },
@@ -8172,6 +8492,14 @@
         "artist":  "Ed Sheeran",
         "genre":  "Pop",
         "year":  "2014",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Shape of you",
+        "artist":  "Ed Sheeran",
+        "genre":  "Pop",
+        "year":  "2017",
         "language":  "English",
         "duet":  false
     },
@@ -9184,6 +9512,14 @@
         "duet":  false
     },
     {
+        "title":  "Bring Me to Life",
+        "artist":  "Evanescence",
+        "genre":  "Pop",
+        "year":  "2003",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "My Inmortal",
         "artist":  "Evanescence",
         "genre":  "Rock",
@@ -9220,6 +9556,14 @@
         "artist":  "Everything Everything",
         "genre":  "",
         "year":  "2015",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Your Song",
+        "artist":  "Ewan McGregor",
+        "genre":  "",
+        "year":  "2001",
         "language":  "English",
         "duet":  false
     },
@@ -9276,6 +9620,14 @@
         "artist":  "Faith Hill",
         "genre":  "",
         "year":  "1999",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "There you\u0027ll be",
+        "artist":  "Faith Hill",
+        "genre":  "",
+        "year":  "2001",
         "language":  "English",
         "duet":  false
     },
@@ -9356,6 +9708,14 @@
         "artist":  "Fall Out Boy",
         "genre":  "Rock",
         "year":  "2005",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Immortals",
+        "artist":  "Fall Out Boy",
+        "genre":  "",
+        "year":  "2014",
         "language":  "English",
         "duet":  false
     },
@@ -10008,6 +10368,14 @@
         "duet":  false
     },
     {
+        "title":  "New York, New York",
+        "artist":  "Frank Sinatra",
+        "genre":  "Vocal",
+        "year":  "1978",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Strangers In The Night",
         "artist":  "Frank Sinatra",
         "genre":  "",
@@ -10320,6 +10688,14 @@
         "duet":  false
     },
     {
+        "title":  "I Want Your Sex",
+        "artist":  "George Michael",
+        "genre":  "Pop",
+        "year":  "1987",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Jesus to a child",
         "artist":  "George Michael",
         "genre":  "Ballad",
@@ -10460,6 +10836,14 @@
         "artist":  "Glee",
         "genre":  "Ballad",
         "year":  "2010",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Gold Digger",
+        "artist":  "Glee",
+        "genre":  "Pop",
+        "year":  "2009",
         "language":  "English",
         "duet":  false
     },
@@ -10620,6 +11004,14 @@
         "artist":  "Gorillaz",
         "genre":  "Rock Alternative",
         "year":  "2001",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Dare",
+        "artist":  "Gorillaz feat. Shaun Ryder",
+        "genre":  "",
+        "year":  "2005",
         "language":  "English",
         "duet":  false
     },
@@ -11112,6 +11504,14 @@
         "duet":  false
     },
     {
+        "title":  "Sign of the Times",
+        "artist":  "Harry Styles",
+        "genre":  "Pop",
+        "year":  "2017",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Watermelon sugar",
         "artist":  "Harry Styles",
         "genre":  "Pop, funk",
@@ -11448,6 +11848,14 @@
         "duet":  false
     },
     {
+        "title":  "Believer",
+        "artist":  "Imagine Dragons",
+        "genre":  "Pop",
+        "year":  "2017",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Natural",
         "artist":  "Imagine Dragons",
         "genre":  "Rock",
@@ -11600,6 +12008,14 @@
         "duet":  false
     },
     {
+        "title":  "Suicide Blonde",
+        "artist":  "INXS",
+        "genre":  "Rock",
+        "year":  "1990",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Fame",
         "artist":  "Irene Cara",
         "genre":  "Disco",
@@ -11628,6 +12044,14 @@
         "artist":  "Iron Maiden",
         "genre":  "Heavy Metal",
         "year":  "1984",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Fear of the Dark",
+        "artist":  "Iron Maiden",
+        "genre":  "Metal",
+        "year":  "1992",
         "language":  "English",
         "duet":  false
     },
@@ -11748,6 +12172,14 @@
         "artist":  "James Brown",
         "genre":  "",
         "year":  "1965",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "It\u0027s a man\u0027s man\u0027s man\u0027s world",
+        "artist":  "James Brown",
+        "genre":  "Rhythm and blues",
+        "year":  "1966",
         "language":  "English",
         "duet":  false
     },
@@ -12100,6 +12532,14 @@
         "artist":  "Jewel",
         "genre":  "",
         "year":  "1997",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Hands",
+        "artist":  "Jewel",
+        "genre":  "Pop",
+        "year":  "1998",
         "language":  "English",
         "duet":  false
     },
@@ -12880,6 +13320,14 @@
         "duet":  false
     },
     {
+        "title":  "Babooshka",
+        "artist":  "Kate Bush",
+        "genre":  "Pop",
+        "year":  "1980",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Running Up That Hill (A Deal With God)",
         "artist":  "Kate Bush",
         "genre":  "Pop",
@@ -13296,6 +13744,14 @@
         "duet":  false
     },
     {
+        "title":  "Love Lies",
+        "artist":  "Khalid \u0026 Normani",
+        "genre":  "",
+        "year":  "2018",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Day ’N’ Nite",
         "artist":  "Kid Cudi",
         "genre":  "",
@@ -13544,6 +14000,14 @@
         "duet":  false
     },
     {
+        "title":  "Can\u0027t Get You Out Of My Head",
+        "artist":  "Kylie Minogue",
+        "genre":  "",
+        "year":  "2001",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Confide In Me",
         "artist":  "Kylie Minogue",
         "genre":  "",
@@ -13764,6 +14228,14 @@
         "artist":  "Lady GaGa",
         "genre":  "Pop Internacional",
         "year":  "2009",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Perfect Illusion",
+        "artist":  "Lady Gaga",
+        "genre":  "Pop",
+        "year":  "2016",
         "language":  "English",
         "duet":  false
     },
@@ -14016,6 +14488,14 @@
         "duet":  false
     },
     {
+        "title":  "Self Control",
+        "artist":  "Laura Branigan",
+        "genre":  "Pop",
+        "year":  "1984",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Immigrant Song",
         "artist":  "Led Zeppelin",
         "genre":  "Hard Rock",
@@ -14051,6 +14531,22 @@
         "title":  "Sitting Down Here",
         "artist":  "Lene Marlin",
         "genre":  "Pop",
+        "year":  "1999",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Again",
+        "artist":  "Lenny Kravitz",
+        "genre":  "",
+        "year":  "2000",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "American Woman",
+        "artist":  "Lenny Kravitz",
+        "genre":  "Funk rock",
         "year":  "1999",
         "language":  "English",
         "duet":  false
@@ -15712,6 +16208,14 @@
         "duet":  false
     },
     {
+        "title":  "NO",
+        "artist":  "Meghan Trainor",
+        "genre":  "Pop",
+        "year":  "2016",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "All ’Bout The Money",
         "artist":  "Meja",
         "genre":  "",
@@ -16616,10 +17120,26 @@
         "duet":  false
     },
     {
+        "title":  "Can\u0027t Take My Eyes Off You",
+        "artist":  "Muse",
+        "genre":  "Rock",
+        "year":  "2002",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Cryogen",
         "artist":  "Muse",
         "genre":  "Alternative Metal",
         "year":  "2026",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Dead Inside",
+        "artist":  "Muse",
+        "genre":  "Rock",
+        "year":  "2015",
         "language":  "English",
         "duet":  false
     },
@@ -17896,6 +18416,14 @@
         "duet":  false
     },
     {
+        "title":  "Ms. Jackson",
+        "artist":  "OutKast",
+        "genre":  "Hip-Hop",
+        "year":  "2000",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Roses",
         "artist":  "OutKast",
         "genre":  "Rap",
@@ -18672,6 +19200,14 @@
         "duet":  false
     },
     {
+        "title":  "Solsbury Hill",
+        "artist":  "Peter Gabriel",
+        "genre":  "Pop",
+        "year":  "1983",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "All Night Long",
         "artist":  "Peter Murphy",
         "genre":  "New Wave",
@@ -18820,6 +19356,22 @@
         "artist":  "Pink Floyd",
         "genre":  "Rock",
         "year":  "1979",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Comfortably Numb",
+        "artist":  "Pink Floyd",
+        "genre":  "Progressive Rock",
+        "year":  "1979",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "High Hopes",
+        "artist":  "Pink Floyd",
+        "genre":  "Indie",
+        "year":  "1994",
         "language":  "English",
         "duet":  false
     },
@@ -18995,6 +19547,14 @@
         "title":  "Glory Box (Album Version)",
         "artist":  "Portishead",
         "genre":  "",
+        "year":  "1994",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Roads",
+        "artist":  "Portishead",
+        "genre":  "Trip Hop",
         "year":  "1994",
         "language":  "English",
         "duet":  false
@@ -19472,6 +20032,14 @@
         "duet":  false
     },
     {
+        "title":  "Fight song",
+        "artist":  "Rachel Platten",
+        "genre":  "Pop",
+        "year":  "2015",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "15 Step",
         "artist":  "Radiohead",
         "genre":  "Alternative Rock, Art Rock",
@@ -19555,6 +20123,14 @@
         "title":  "Karma Police",
         "artist":  "Radiohead",
         "genre":  "Rock alternativo",
+        "year":  "1997",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Let Down",
+        "artist":  "Radiohead",
+        "genre":  "AlternRock",
         "year":  "1997",
         "language":  "English",
         "duet":  false
@@ -20024,6 +20600,14 @@
         "duet":  false
     },
     {
+        "title":  "I like to move it",
+        "artist":  "Reel 2 Real",
+        "genre":  "Pop",
+        "year":  "1994",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Can’t Fight This Feeling",
         "artist":  "REO Speedwagon",
         "genre":  "Rock",
@@ -20053,6 +20637,14 @@
         "genre":  "Pop",
         "year":  "1981",
         "language":  "Español",
+        "duet":  false
+    },
+    {
+        "title":  "Right here waiting",
+        "artist":  "Richard Marx",
+        "genre":  "Ballad",
+        "year":  "1989",
+        "language":  "English",
         "duet":  false
     },
     {
@@ -20280,6 +20872,14 @@
         "duet":  false
     },
     {
+        "title":  "Love The Way You Lie (Part II)",
+        "artist":  "Rihanna feat. Eminem",
+        "genre":  "Pop",
+        "year":  "2010",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Talk That Talk",
         "artist":  "Rihanna feat. Jay-Z",
         "genre":  "Dance",
@@ -20412,6 +21012,14 @@
         "artist":  "Robbie Williams",
         "genre":  "Pop",
         "year":  "2009",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "No Regrets",
+        "artist":  "Robbie Williams",
+        "genre":  "Pop",
+        "year":  "1998",
         "language":  "English",
         "duet":  false
     },
@@ -20640,6 +21248,14 @@
         "duet":  false
     },
     {
+        "title":  "Baby Jane",
+        "artist":  "Rod Stewart",
+        "genre":  "Pop",
+        "year":  "1983",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Da ya think I´m sexy",
         "artist":  "Rod Stewart",
         "genre":  "Disco",
@@ -20792,6 +21408,14 @@
         "duet":  false
     },
     {
+        "title":  "Crying",
+        "artist":  "Roy Orbison",
+        "genre":  "Oldies",
+        "year":  "1961",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "I Drove All Night",
         "artist":  "Roy Orbison",
         "genre":  "Rock",
@@ -20892,6 +21516,14 @@
         "artist":  "Rush",
         "genre":  "Rock progresivo",
         "year":  "1981",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Marathon",
+        "artist":  "Rush",
+        "genre":  "Rock",
+        "year":  "1985",
         "language":  "English",
         "duet":  false
     },
@@ -21960,6 +22592,14 @@
         "duet":  false
     },
     {
+        "title":  "Gold",
+        "artist":  "Spandau Ballet",
+        "genre":  "Pop",
+        "year":  "1983",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Highly strung",
         "artist":  "Spandau Ballet",
         "genre":  "Synthpop",
@@ -22036,6 +22676,14 @@
         "artist":  "Spice Girls",
         "genre":  "Pop",
         "year":  "1996",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Spice Up Your Life",
+        "artist":  "Spice Girls",
+        "genre":  "",
+        "year":  "1997",
         "language":  "English",
         "duet":  false
     },
@@ -22548,6 +23196,14 @@
         "artist":  "Supertramp",
         "genre":  "Pop",
         "year":  "1979",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Give A Little Bit",
+        "artist":  "Supertramp",
+        "genre":  "Progressive Rock",
+        "year":  "1977",
         "language":  "English",
         "duet":  false
     },
@@ -23392,6 +24048,14 @@
         "duet":  false
     },
     {
+        "title":  "Sowing The Seeds Of Love",
+        "artist":  "Tears For Fears",
+        "genre":  "New Wave",
+        "year":  "1989",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Woman in chains",
         "artist":  "Tears for Fears",
         "genre":  "",
@@ -23908,6 +24572,14 @@
         "artist":  "The Black Eyed Peas",
         "genre":  "R\u0026B",
         "year":  "2010",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Where is the love?",
+        "artist":  "The Black Eyed Peas",
+        "genre":  "",
+        "year":  "2003",
         "language":  "English",
         "duet":  false
     },
@@ -24640,6 +25312,14 @@
         "duet":  false
     },
     {
+        "title":  "Can You Feel It",
+        "artist":  "The Jacksons",
+        "genre":  "Disco",
+        "year":  "1980",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "Going underground",
         "artist":  "The Jam",
         "genre":  "New Wave",
@@ -24772,6 +25452,14 @@
         "artist":  "The Kinks",
         "genre":  "Pop",
         "year":  "1966",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "You Really Got Me",
+        "artist":  "The Kinks",
+        "genre":  "",
+        "year":  "1964",
         "language":  "English",
         "duet":  false
     },
@@ -25960,6 +26648,14 @@
         "duet":  false
     },
     {
+        "title":  "The drugs don\u0027t work",
+        "artist":  "The Verve",
+        "genre":  "",
+        "year":  "1997",
+        "language":  "English",
+        "duet":  false
+    },
+    {
         "title":  "You And Me Song",
         "artist":  "The Wannadies",
         "genre":  "Rock Alternativo",
@@ -26636,6 +27332,22 @@
         "artist":  "Tove Lo",
         "genre":  "Pop",
         "year":  "2013",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Talking Body",
+        "artist":  "Tove Lo",
+        "genre":  "Pop",
+        "year":  "2015",
+        "language":  "English",
+        "duet":  false
+    },
+    {
+        "title":  "Influence",
+        "artist":  "Tove Lo feat. Wiz Khalifa",
+        "genre":  "Pop",
+        "year":  "2016",
         "language":  "English",
         "duet":  false
     },
@@ -27445,6 +28157,14 @@
         "genre":  "",
         "year":  "2013",
         "language":  "Swedish",
+        "duet":  false
+    },
+    {
+        "title":  "In the Navy",
+        "artist":  "Village People",
+        "genre":  "",
+        "year":  "1979",
+        "language":  "English",
         "duet":  false
     },
     {
