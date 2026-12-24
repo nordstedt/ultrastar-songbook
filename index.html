@@ -394,21 +394,8 @@
     <button class="load-more" id="loadMoreBtn" style="display: none;">Show More Songs</button>
   </div>
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyABWpgg_Fo05MYqbtOG6UDy7-9I7pPJ_hE",
-      authDomain: "ultrastar-queue.firebaseapp.com",
-      databaseURL: "https://ultrastar-queue-default-rtdb.firebaseio.com",
-      projectId: "ultrastar-queue",
-      storageBucket: "ultrastar-queue.firebasestorage.app",
-      messagingSenderId: "68852049060",
-      appId: "1:68852049060:web:dcf97ad524ed12fb947231",
-      measurementId: "G-DFJ649H5QR"
-    };
+    const DB_BASE_URL = "https://ultrastar-queue-default-rtdb.firebaseio.com/partyQueue";
 
     let allSongs = [];
     let filteredSongs = [];
@@ -416,7 +403,7 @@
     let renderLimit = 100;
     let isQueueCollapsed = false;
     let singerName = localStorage.getItem('karaokeSingerName') || '';
-    let queueRef = null;
+    let lastQueueHash = '';
 
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
@@ -432,40 +419,6 @@
     const queueToggleLabelEl = document.getElementById('queueToggleLabel');
     const singerPillEl = document.getElementById('singerPill');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
-
-    try {
-      firebase.initializeApp(firebaseConfig);
-      const db = firebase.database();
-      queueRef = db.ref('partyQueue');
-
-      db.ref('.info/connected').on('value', (snap) => {
-        if (snap.val() === true) {
-          syncStatusEl.textContent = '● Live Sync Active';
-          syncStatusEl.classList.remove('offline');
-        } else {
-          syncStatusEl.textContent = '● Connecting...';
-          syncStatusEl.classList.add('offline');
-        }
-      });
-
-      queueRef.on('value', (snapshot) => {
-        const data = snapshot.val() || {};
-        sharedQueue = Object.entries(data)
-          .map(([key, item]) => ({ key, ...item }))
-          .sort((a, b) => (a.order || 0) - (b.order || 0));
-
-        queueCountEl.textContent = sharedQueue.length;
-        renderQueueBox();
-        renderBrowse(false);
-      }, (err) => {
-        console.error('Firebase read error:', err);
-        syncStatusEl.textContent = '● DB Permission Error';
-        syncStatusEl.classList.add('offline');
-      });
-    } catch (e) {
-      console.error('Firebase init error:', e);
-      syncStatusEl.textContent = '● Firebase Error';
-    }
 
     function toggleQueuePanel() {
       isQueueCollapsed = !isQueueCollapsed;
@@ -498,45 +451,118 @@
       }
     }
 
-    function addToQueue(index) {
+    async function fetchLiveQueue() {
+      try {
+        const res = await fetch(DB_BASE_URL + '.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        syncStatusEl.textContent = '● Live Sync Active';
+        syncStatusEl.classList.remove('offline');
+
+        const rawHash = JSON.stringify(data || {});
+        if (rawHash !== lastQueueHash) {
+          lastQueueHash = rawHash;
+          sharedQueue = Object.entries(data || {})
+            .map(([key, item]) => Object.assign({ key: key }, item))
+            .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+          renderQueueBox();
+          if (allSongs.length > 0) renderBrowse(false);
+        }
+      } catch (err) {
+        console.error('Queue sync error:', err);
+        syncStatusEl.textContent = '● Sync Error (' + err.message + ')';
+        syncStatusEl.classList.add('offline');
+      }
+    }
+
+    async function addToQueue(index) {
       const song = filteredSongs[index];
-      if (!song || !queueRef) return;
+      if (!song) return;
 
       const singer = ensureSingerName();
       const maxOrder = sharedQueue.reduce((max, item) => Math.max(max, item.order || 0), 0);
 
-      queueRef.push({
+      const newEntry = {
         title: song.title,
         artist: song.artist,
         year: song.year || '',
         duet: !!song.duet,
         singer: singer,
         order: maxOrder + 100
-      });
+      };
 
+      // Optimistic UI update so tap feels instant
+      sharedQueue.push(Object.assign({ key: 'temp_' + Date.now() }, newEntry));
+      renderQueueBox();
+      renderBrowse(false);
       if (isQueueCollapsed) toggleQueuePanel();
+
+      try {
+        const res = await fetch(DB_BASE_URL + '.json', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(newEntry)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        lastQueueHash = '';
+        await fetchLiveQueue();
+      } catch (err) {
+        alert('Could not add song to queue: ' + err.message);
+      }
     }
 
-    function removeFromQueue(key) {
-      if (queueRef) queueRef.child(key).remove();
+    async function removeFromQueue(key) {
+      sharedQueue = sharedQueue.filter(item => item.key !== key);
+      renderQueueBox();
+      renderBrowse(false);
+
+      try {
+        await fetch(DB_BASE_URL + '/' + encodeURIComponent(key) + '.json', {
+          method: 'DELETE'
+        });
+        lastQueueHash = '';
+        await fetchLiveQueue();
+      } catch (err) {
+        console.error('Remove error:', err);
+      }
     }
 
-    function moveQueueItem(index, direction) {
-      if (!queueRef) return;
+    async function moveQueueItem(index, direction) {
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= sharedQueue.length) return;
 
       const currentItem = sharedQueue[index];
       const swapItem = sharedQueue[targetIndex];
 
-      const updates = {};
-      updates[currentItem.key + '/order'] = swapItem.order;
-      updates[swapItem.key + '/order'] = currentItem.order;
-      queueRef.update(updates);
+      const tempOrder = currentItem.order;
+      currentItem.order = swapItem.order;
+      swapItem.order = tempOrder;
+
+      sharedQueue.sort((a, b) => (a.order || 0) - (b.order || 0));
+      renderQueueBox();
+
+      const patchBody = {};
+      patchBody[currentItem.key + '/order'] = currentItem.order;
+      patchBody[swapItem.key + '/order'] = swapItem.order;
+
+      try {
+        await fetch(DB_BASE_URL + '.json', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patchBody)
+        });
+        lastQueueHash = '';
+        await fetchLiveQueue();
+      } catch (err) {
+        console.error('Reorder error:', err);
+      }
     }
 
     function getDecade(yearStr) {
-      const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
+      const str = String(yearStr || '');
+      const match = str.match(/(19\d{2}|20\d{2})/);
       if (!match) return '';
       return (Math.floor(parseInt(match[1], 10) / 10) * 10) + 's';
     }
@@ -671,6 +697,11 @@
       renderBrowse(false);
     });
 
+    // Start live Firebase queue sync immediately and poll every 2.5s
+    fetchLiveQueue();
+    setInterval(fetchLiveQueue, 2500);
+
+    // Load songs.json
     fetch('songs.json?v=' + Date.now())
       .then(res => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -683,6 +714,7 @@
       })
       .catch(err => {
         statsTextEl.textContent = 'Error loading songs.json (' + err.message + ')';
+        songListEl.innerHTML = '<div class="empty-state">Could not load <strong>songs.json</strong> (' + escapeHtml(err.message) + '). Run <code>update_songs.ps1</code> to ensure <code>songs.json</code> is pushed to GitHub.</div>';
         console.error(err);
       });
   </script>
