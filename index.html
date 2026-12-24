@@ -387,7 +387,7 @@
 
     <div class="stats-bar">
       <span id="statsText">Loading songs...</span>
-      <span class="sync-status offline" id="syncStatus">● Setup Firebase</span>
+      <span class="sync-status offline" id="syncStatus">● Connecting...</span>
     </div>
 
     <main class="song-list" id="songList"></main>
@@ -399,19 +399,16 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // =========================================================
-    // PASTE YOUR FIREBASE CONFIG HERE:
-    // =========================================================
     const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      databaseURL: "https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      apiKey: "AIzaSyABWpgg_Fo05MYqbtOG6UDy7-9I7pPJ_hE",
+      authDomain: "ultrastar-queue.firebaseapp.com",
+      databaseURL: "https://ultrastar-queue-default-rtdb.firebaseio.com",
+      projectId: "ultrastar-queue",
+      storageBucket: "ultrastar-queue.firebasestorage.app",
+      messagingSenderId: "68852049060",
+      appId: "1:68852049060:web:dcf97ad524ed12fb947231",
+      measurementId: "G-DFJ649H5QR"
     };
-    // =========================================================
 
     let allSongs = [];
     let filteredSongs = [];
@@ -436,30 +433,38 @@
     const singerPillEl = document.getElementById('singerPill');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
 
-    // Safely initialize Firebase without crashing the songbook if config isn't pasted yet
-    const isFirebaseConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_");
-    if (isFirebaseConfigured) {
-      try {
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-        queueRef = db.ref('partyQueue');
-        syncStatusEl.textContent = '● Live Sync Ready';
-        syncStatusEl.classList.remove('offline');
+    try {
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.database();
+      queueRef = db.ref('partyQueue');
 
-        queueRef.on('value', (snapshot) => {
-          const data = snapshot.val() || {};
-          sharedQueue = Object.entries(data)
-            .map(([key, item]) => ({ key, ...item }))
-            .sort((a, b) => (a.order || 0) - (b.order || 0));
+      db.ref('.info/connected').on('value', (snap) => {
+        if (snap.val() === true) {
+          syncStatusEl.textContent = '● Live Sync Active';
+          syncStatusEl.classList.remove('offline');
+        } else {
+          syncStatusEl.textContent = '● Connecting...';
+          syncStatusEl.classList.add('offline');
+        }
+      });
 
-          queueCountEl.textContent = sharedQueue.length;
-          renderQueueBox();
-          renderBrowse(false);
-        });
-      } catch (e) {
-        console.error('Firebase init error:', e);
-        syncStatusEl.textContent = '● Firebase Error';
-      }
+      queueRef.on('value', (snapshot) => {
+        const data = snapshot.val() || {};
+        sharedQueue = Object.entries(data)
+          .map(([key, item]) => ({ key, ...item }))
+          .sort((a, b) => (a.order || 0) - (b.order || 0));
+
+        queueCountEl.textContent = sharedQueue.length;
+        renderQueueBox();
+        renderBrowse(false);
+      }, (err) => {
+        console.error('Firebase read error:', err);
+        syncStatusEl.textContent = '● DB Permission Error';
+        syncStatusEl.classList.add('offline');
+      });
+    } catch (e) {
+      console.error('Firebase init error:', e);
+      syncStatusEl.textContent = '● Firebase Error';
     }
 
     function toggleQueuePanel() {
@@ -495,12 +500,7 @@
 
     function addToQueue(index) {
       const song = filteredSongs[index];
-      if (!song) return;
-
-      if (!queueRef) {
-        alert("Paste your Firebase config into index.html first to enable live shared queueing.");
-        return;
-      }
+      if (!song || !queueRef) return;
 
       const singer = ensureSingerName();
       const maxOrder = sharedQueue.reduce((max, item) => Math.max(max, item.order || 0), 0);
