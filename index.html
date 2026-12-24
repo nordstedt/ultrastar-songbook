@@ -3,151 +3,442 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="UltraStar" />
-  <title>UltraStar Songbook</title>
+  <title>Karaoke Songbook</title>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --duet: #c084fc; }
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 16px; padding-top: env(safe-area-inset-top, 20px); padding-bottom: 40px; }
-    header { position: sticky; top: 0; background: var(--bg); padding: 10px 0 12px 0; z-index: 10; border-bottom: 1px solid #334155; }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    h1 { font-size: 20px; margin: 0; }
-    .actions { display: flex; gap: 8px; align-items: center; }
-    .badge { font-size: 13px; background: var(--card); color: var(--accent); padding: 5px 10px; border-radius: 12px; font-weight: 600; }
-    .rand-btn { background: var(--accent); color: #0f172a; border: none; padding: 5px 10px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    input, select { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid #334155; background: var(--card); color: var(--text); font-size: 16px; margin-bottom: 8px; }
-    .filters { display: flex; gap: 8px; }
-    .filters select { margin-bottom: 0; }
-    .song-card { background: var(--card); padding: 14px; border-radius: 12px; margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .song-info { flex: 1; min-width: 0; }
-    .song-title { font-weight: 600; font-size: 16px; margin-bottom: 3px; word-wrap: break-word; }
-    .song-artist { color: var(--accent); font-size: 14px; }
-    .song-meta { color: var(--muted); font-size: 12px; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .duet-tag { background: rgba(192, 132, 252, 0.15); color: var(--duet); padding: 2px 6px; border-radius: 6px; font-weight: 600; font-size: 11px; }
-    .fav-btn { background: none; border: 1px solid #334155; color: var(--muted); font-size: 20px; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; flex-shrink: 0; }
-    .fav-btn.active { color: #facc15; border-color: #facc15; background: rgba(250, 204, 21, 0.1); }
-    .empty { text-align: center; color: var(--muted); margin-top: 40px; font-size: 15px; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+      --star: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 40px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 36px 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .song-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .song-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .song-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .song-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--muted);
+    }
+
+    .badge.duet {
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+    }
+
+    .fav-btn.active {
+      color: var(--star);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+
+    .load-more {
+      display: block;
+      width: calc(100% - 32px);
+      max-width: 800px;
+      margin: 12px auto;
+      padding: 12px;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="top-row">
-      <h1>UltraStar Songbook</h1>
-      <div class="actions">
-        <button class="rand-btn" onclick="pickRandom()">🎲 Random</button>
-        <span class="badge" id="count">Loading...</span>
-      </div>
+    <div class="top-bar">
+      <h1>🎤 Karaoke Songbook</h1>
+      <span class="stats" id="resultCount">Loading...</span>
     </div>
-    <input type="search" id="search" placeholder="Search artist, title, or year..." autocomplete="off" />
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">All Songs</button>
+      <button class="tab-btn" id="tabFavs" onclick="switchTab('favs')">My Queue (<span id="favCount">0</span>)</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search title, artist, or year..." autocomplete="off" />
+      <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
+    </div>
+
     <div class="filters">
-      <select id="genreFilter"><option value="">All Genres</option></select>
-      <select id="langFilter"><option value="">All Languages</option></select>
-      <select id="viewFilter">
-        <option value="all">All Songs</option>
-        <option value="favs">★ My Queue</option>
-        <option value="duets">🎤 Duets</option>
+      <select id="decadeFilter">
+        <option value="">All Decades</option>
+      </select>
+
+      <select id="languageFilter">
+        <option value="">All Languages</option>
+      </select>
+
+      <select id="genreFilter">
+        <option value="">All Genres</option>
+      </select>
+
+      <select id="duetFilter">
+        <option value="">Solo & Duets</option>
+        <option value="duet">Duets Only</option>
+        <option value="solo">Solo Only</option>
       </select>
     </div>
   </header>
-  <div id="list"></div>
+
+  <main class="song-list" id="songList"></main>
+  <button class="load-more" id="loadMoreBtn" style="display: none;">Show More Songs</button>
 
   <script>
     let allSongs = [];
-    let currentFiltered = [];
-    let favorites = JSON.parse(localStorage.getItem('us_favs') || '[]');
+    let filteredSongs = [];
+    let favorites = new Set(JSON.parse(localStorage.getItem('karaokeQueue') || '[]'));
+    let currentTab = 'all';
+    let renderLimit = 100;
 
-    async function init() {
-      try {
-        const res = await fetch('songs.json?t=' + Date.now());
-        allSongs = await res.json();
-        populateSelect('genreFilter', 'genre');
-        populateSelect('langFilter', 'language');
-        render();
-      } catch (e) {
-        document.getElementById('count').textContent = 'No songs.json';
-        document.getElementById('list').innerHTML = '<div class="empty">Run Sync_UltraStar.bat on your PC to upload your song list.</div>';
-      }
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const decadeFilter = document.getElementById('decadeFilter');
+    const languageFilter = document.getElementById('languageFilter');
+    const genreFilter = document.getElementById('genreFilter');
+    const duetFilter = document.getElementById('duetFilter');
+    const songListEl = document.getElementById('songList');
+    const resultCountEl = document.getElementById('resultCount');
+    const favCountEl = document.getElementById('favCount');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+    function getSongId(song) {
+      return `${song.artist}:::${song.title}`.toLowerCase();
     }
 
-    function populateSelect(elementId, key) {
-      const items = [...new Set(allSongs.map(s => s[key]).filter(Boolean))].sort();
-      const select = document.getElementById(elementId);
-      items.forEach(item => {
+    function getDecade(yearStr) {
+      const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
+      if (!match) return '';
+      const decadeStart = Math.floor(parseInt(match[1], 10) / 10) * 10;
+      return `${decadeStart}s`;
+    }
+
+    function populateDropdowns(songs) {
+      const decades = [...new Set(songs.map(s => getDecade(s.year)).filter(Boolean))].sort();
+      const languages = [...new Set(songs.map(s => (s.language || '').trim()).filter(Boolean))].sort();
+      const genres = [...new Set(songs.map(s => (s.genre || '').trim()).filter(Boolean))].sort();
+
+      decades.forEach(d => {
         const opt = document.createElement('option');
-        opt.value = item; opt.textContent = item;
-        select.appendChild(opt);
+        opt.value = d;
+        opt.textContent = d;
+        decadeFilter.appendChild(opt);
+      });
+
+      languages.forEach(l => {
+        const opt = document.createElement('option');
+        opt.value = l;
+        opt.textContent = l;
+        languageFilter.appendChild(opt);
+      });
+
+      genres.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g;
+        opt.textContent = g;
+        genreFilter.appendChild(opt);
       });
     }
 
-    function toggleFav(id) {
-      favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
-      localStorage.setItem('us_favs', JSON.stringify(favorites));
-      render();
+    function updateFavCount() {
+      favCountEl.textContent = favorites.size;
+      localStorage.setItem('karaokeQueue', JSON.stringify([...favorites]));
     }
 
-    function pickRandom() {
-      if (!currentFiltered.length) return;
-      const pick = currentFiltered[Math.floor(Math.random() * currentFiltered.length)];
-      document.getElementById('search').value = pick.title;
-      render();
-    }
-
-    function render() {
-      const q = document.getElementById('search').value.toLowerCase().trim();
-      const genre = document.getElementById('genreFilter').value;
-      const lang = document.getElementById('langFilter').value;
-      const view = document.getElementById('viewFilter').value;
-
-      currentFiltered = allSongs.filter(s => {
-        const id = `${s.artist}|||${s.title}`;
-        if (view === 'favs' && !favorites.includes(id)) return false;
-        if (view === 'duets' && !s.duet) return false;
-        if (genre && s.genre !== genre) return false;
-        if (lang && s.language !== lang) return false;
-        if (!q) return true;
-        return (s.title && s.title.toLowerCase().includes(q)) ||
-               (s.artist && s.artist.toLowerCase().includes(q)) ||
-               (s.year && s.year.includes(q));
-      });
-
-      document.getElementById('count').textContent = `${currentFiltered.length}`;
-      const list = document.getElementById('list');
-      
-      if (!currentFiltered.length) {
-        list.innerHTML = '<div class="empty">No matching songs found.</div>';
-        return;
+    function toggleFavorite(songId) {
+      if (favorites.has(songId)) {
+        favorites.delete(songId);
+      } else {
+        favorites.add(songId);
       }
+      updateFavCount();
+      renderSongs(false);
+    }
 
-      list.innerHTML = currentFiltered.slice(0, 250).map(s => {
-        const id = `${s.artist}|||${s.title}`;
-        const isFav = favorites.includes(id);
-        const meta = [s.year, s.genre, s.language].filter(Boolean).join(' • ');
-        return `
-          <div class="song-card">
-            <div class="song-info">
-              <div class="song-title">${escapeHtml(s.title)}</div>
-              <div class="song-artist">${escapeHtml(s.artist)}</div>
-              <div class="song-meta">
-                ${s.duet ? '<span class="duet-tag">DUET</span>' : ''}
-                <span>${escapeHtml(meta)}</span>
-              </div>
-            </div>
-            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${id.replace(/'/g, "\\'")}')">★</button>
-          </div>`;
-      }).join('');
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabAll').classList.toggle('active', tab === 'all');
+      document.getElementById('tabFavs').classList.toggle('active', tab === 'favs');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedDecade = decadeFilter.value;
+      const selectedLang = languageFilter.value;
+      const selectedGenre = genreFilter.value;
+      const selectedDuet = duetFilter.value;
+
+      clearSearch.style.display = query ? 'block' : 'none';
+
+      filteredSongs = allSongs.filter(song => {
+        const id = getSongId(song);
+        if (currentTab === 'favs' && !favorites.has(id)) return false;
+
+        if (selectedDecade && getDecade(song.year) !== selectedDecade) return false;
+        if (selectedLang && (song.language || '').trim() !== selectedLang) return false;
+        if (selectedGenre && (song.genre || '').trim() !== selectedGenre) return false;
+        if (selectedDuet === 'duet' && !song.duet) return false;
+        if (selectedDuet === 'solo' && song.duet) return false;
+
+        if (query) {
+          const haystack = `${song.title} ${song.artist} ${song.year || ''}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      renderLimit = 100;
+      renderSongs(true);
     }
 
     function escapeHtml(str) {
-      if (!str) return '';
-      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-    }
-
-    document.getElementById('search').addEventListener('input', render);
-    document.getElementById('genreFilter').addEventListener('change', render);
-    document.getElementById('langFilter').addEventListener('change', render);
-    document.getElementById('viewFilter').addEventListener('change', render);
-    init();
-  </script>
-</body>
-</html>
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+.replace(/>/g, '>')
+.replace(/"/g, '"');
+}
+function renderSongs(resetScroll) {
+resultCountEl.textContent = ${filteredSongs.length.toLocaleString()} songs;
+if (filteredSongs.length === 0) {
+songListEl.innerHTML = <div class="empty-state">${ currentTab === 'favs' ? 'Your queue is empty. Tap the ★ next to any song to save it here.' : 'No matching songs found.' }</div>;
+loadMoreBtn.style.display = 'none';
+return;
+}
+const slice = filteredSongs.slice(0, renderLimit);
+songListEl.innerHTML = slice.map(song => {
+const id = getSongId(song);
+const isFav = favorites.has(id);
+const badges = [];
+if (song.year) badges.push(<span class="badge">${escapeHtml(song.year)}</span>);
+if (song.language) badges.push(<span class="badge">${escapeHtml(song.language)}</span>);
+if (song.genre) badges.push(<span class="badge">${escapeHtml(song.genre)}</span>);
+if (song.duet) badges.push(<span class="badge duet">Duet</span>);
+return <div class="song-card"> <div class="song-info"> <div class="song-title">${escapeHtml(song.title)}</div> <div class="song-artist">${escapeHtml(song.artist)}</div> ${badges.length ?${badges.join('')}: ''} </div> <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${id.replace(/'/g, "\\'")}')" aria-label="Save to queue"> ${isFav ? '★' : '☆'} </button> </div>;
+}).join('');
+loadMoreBtn.style.display = filteredSongs.length > renderLimit ? 'block' : 'none';
+if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
+}
+// Event listeners
+searchInput.addEventListener('input', applyFilters);
+clearSearch.addEventListener('click', () => {
+searchInput.value = '';
+applyFilters();
+searchInput.focus();
+});
+decadeFilter.addEventListener('change', applyFilters);
+languageFilter.addEventListener('change', applyFilters);
+genreFilter.addEventListener('change', applyFilters);
+duetFilter.addEventListener('change', applyFilters);
+loadMoreBtn.addEventListener('click', () => {
+renderLimit += 100;
+renderSongs(false);
+});
+// Load songs.json (cache-busted so GitHub Pages updates show immediately)
+fetch(songs.json?v=${Date.now()})
+.then(res => {
+if (!res.ok) throw new Error('Failed to load songs.json');
+return res.json();
+})
+.then(data => {
+allSongs = data;
+populateDropdowns(allSongs);
+updateFavCount();
+applyFilters();
+})
+.catch(err => {
+resultCountEl.textContent = 'Error';
+songListEl.innerHTML = <div class="empty-state">Could not load <strong>songs.json</strong>. Make sure it is in the same folder as index.html.</div>;
+console.error(err);
+});
