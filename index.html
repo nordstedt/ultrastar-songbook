@@ -8,12 +8,14 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --queue-bg: #172033;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
       --border: #334155;
       --star: #facc15;
+      --danger: #ef4444;
     }
 
     * {
@@ -34,7 +36,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 23, 42, 0.95);
+      background: rgba(15, 23, 42, 0.96);
       backdrop-filter: blur(8px);
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
@@ -48,7 +50,7 @@
     }
 
     h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
     }
 
@@ -57,33 +59,9 @@
       color: var(--muted);
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 8px;
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-dark);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
     .search-box {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .search-box input {
@@ -130,13 +108,89 @@
       font-size: 0.9rem;
     }
 
-    .song-list {
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
       padding: 12px 16px;
+    }
+
+    /* Collapsible Queue Box */
+    .queue-panel {
+      background: var(--queue-bg);
+      border: 1px solid var(--accent-dark);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: rgba(2, 132, 199, 0.15);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .queue-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .queue-badge {
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .queue-toggle-icon {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .queue-body {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .queue-body.collapsed {
+      display: none;
+    }
+
+    .queue-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .queue-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 14px 8px;
+    }
+
+    .song-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 800px;
-      margin: 0 auto;
     }
 
     .song-card {
@@ -156,7 +210,7 @@
     }
 
     .song-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -177,7 +231,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .badge {
@@ -194,18 +248,52 @@
       font-weight: 600;
     }
 
-    .fav-btn {
-      background: none;
+    .add-btn {
+      background: var(--accent-dark);
+      color: #fff;
       border: none;
-      font-size: 1.5rem;
-      color: var(--muted);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      padding: 4px;
-      line-height: 1;
+      white-space: nowrap;
     }
 
-    .fav-btn.active {
+    .add-btn.in-queue {
+      background: rgba(250, 204, 21, 0.2);
       color: var(--star);
+      border: 1px solid var(--star);
+    }
+
+    .queue-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .icon-btn.remove {
+      color: var(--danger);
+      border-color: rgba(239, 68, 68, 0.4);
     }
 
     .empty-state {
@@ -217,9 +305,8 @@
 
     .load-more {
       display: block;
-      width: calc(100% - 32px);
-      max-width: 800px;
-      margin: 12px auto;
+      width: 100%;
+      margin-top: 12px;
       padding: 12px;
       background: var(--card);
       color: var(--accent);
@@ -239,29 +326,15 @@
       <span class="stats" id="resultCount">Loading...</span>
     </div>
 
-    <div class="tabs">
-      <button class="tab-btn active" id="tabAll" onclick="switchTab('all')">All Songs</button>
-      <button class="tab-btn" id="tabFavs" onclick="switchTab('favs')">My Queue (<span id="favCount">0</span>)</button>
-    </div>
-
     <div class="search-box">
       <input type="text" id="searchInput" placeholder="Search title, artist, or year..." autocomplete="off" />
       <button class="clear-btn" id="clearSearch" aria-label="Clear search">&times;</button>
     </div>
 
     <div class="filters">
-      <select id="decadeFilter">
-        <option value="">All Decades</option>
-      </select>
-
-      <select id="languageFilter">
-        <option value="">All Languages</option>
-      </select>
-
-      <select id="genreFilter">
-        <option value="">All Genres</option>
-      </select>
-
+      <select id="decadeFilter"><option value="">All Decades</option></select>
+      <select id="languageFilter"><option value="">All Languages</option></select>
+      <select id="genreFilter"><option value="">All Genres</option></select>
       <select id="duetFilter">
         <option value="">Solo & Duets</option>
         <option value="duet">Duets Only</option>
@@ -270,15 +343,31 @@
     </div>
   </header>
 
-  <main class="song-list" id="songList"></main>
-  <button class="load-more" id="loadMoreBtn" style="display: none;">Show More Songs</button>
+  <div class="container">
+    <!-- Collapsible Queue Box -->
+    <section class="queue-panel">
+      <div class="queue-header" onclick="toggleQueuePanel()">
+        <div class="queue-title">
+          <span>📋 My Queue</span>
+          <span class="queue-badge" id="queueCount">0</span>
+        </div>
+        <span class="queue-toggle-icon" id="queueToggleLabel">Hide ▲</span>
+      </div>
+      <div class="queue-body" id="queueBody">
+        <div class="queue-empty">Queue is empty. Tap <strong>+ Queue</strong> on any song below!</div>
+      </div>
+    </section>
+
+    <main class="song-list" id="songList"></main>
+    <button class="load-more" id="loadMoreBtn" style="display: none;">Show More Songs</button>
+  </div>
 
   <script>
     let allSongs = [];
     let filteredSongs = [];
-    let favorites = new Set(JSON.parse(localStorage.getItem('karaokeQueue') || '[]'));
-    let currentTab = 'all';
+    let localQueue = JSON.parse(localStorage.getItem('karaokeLocalQueue') || '[]');
     let renderLimit = 100;
+    let isQueueCollapsed = false;
 
     const searchInput = document.getElementById('searchInput');
     const clearSearch = document.getElementById('clearSearch');
@@ -288,124 +377,123 @@
     const duetFilter = document.getElementById('duetFilter');
     const songListEl = document.getElementById('songList');
     const resultCountEl = document.getElementById('resultCount');
-    const favCountEl = document.getElementById('favCount');
+    const queueCountEl = document.getElementById('queueCount');
+    const queueBodyEl = document.getElementById('queueBody');
+    const queueToggleLabelEl = document.getElementById('queueToggleLabel');
     const loadMoreBtn = document.getElementById('loadMoreBtn');
 
-    function getSongId(song) {
-      return `${song.artist}:::${song.title}`.toLowerCase();
+    function toggleQueuePanel() {
+      isQueueCollapsed = !isQueueCollapsed;
+      queueBodyEl.classList.toggle('collapsed', isQueueCollapsed);
+      queueToggleLabelEl.textContent = isQueueCollapsed ? 'Show ▼' : 'Hide ▲';
     }
 
-    function getDecade(yearStr) {
-      const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
-      if (!match) return '';
-      const decadeStart = Math.floor(parseInt(match[1], 10) / 10) * 10;
-      return `${decadeStart}s`;
+    function saveQueue() {
+      localStorage.setItem('karaokeLocalQueue', JSON.stringify(localQueue));
+      queueCountEl.textContent = localQueue.length;
     }
 
-    function populateDropdowns(songs) {
-      const decades = [...new Set(songs.map(s => getDecade(s.year)).filter(Boolean))].sort();
-      const languages = [...new Set(songs.map(s => (s.language || '').trim()).filter(Boolean))].sort();
-      const genres = [...new Set(songs.map(s => (s.genre || '').trim()).filter(Boolean))].sort();
+    function addToQueue(index) {
+      const song = filteredSongs[index];
+      if (!song) return;
 
-      decades.forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d;
-        opt.textContent = d;
-        decadeFilter.appendChild(opt);
-      });
-
-      languages.forEach(l => {
-        const opt = document.createElement('option');
-        opt.value = l;
-        opt.textContent = l;
-        languageFilter.appendChild(opt);
-      });
-
-      genres.forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g;
-        opt.textContent = g;
-        genreFilter.appendChild(opt);
-      });
-    }
-
-    function updateFavCount() {
-      favCountEl.textContent = favorites.size;
-      localStorage.setItem('karaokeQueue', JSON.stringify([...favorites]));
-    }
-
-    function toggleFavorite(songId) {
-      if (favorites.has(songId)) {
-        favorites.delete(songId);
-      } else {
-        favorites.add(songId);
+      const exists = localQueue.some(q => q.artist === song.artist && q.title === song.title);
+      if (!exists) {
+        localQueue.push({
+          title: song.title,
+          artist: song.artist,
+          year: song.year || '',
+          duet: !!song.duet
+        });
+        saveQueue();
+        renderQueueBox();
+        renderBrowse(false);
       }
-      updateFavCount();
-      renderSongs(false);
-    }
 
-    function switchTab(tab) {
-      currentTab = tab;
-      document.getElementById('tabAll').classList.toggle('active', tab === 'all');
-      document.getElementById('tabFavs').classList.toggle('active', tab === 'favs');
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const query = searchInput.value.trim().toLowerCase();
-      const selectedDecade = decadeFilter.value;
-      const selectedLang = languageFilter.value;
-      const selectedGenre = genreFilter.value;
-      const selectedDuet = duetFilter.value;
-
-      clearSearch.style.display = query ? 'block' : 'none';
-
-      filteredSongs = allSongs.filter(song => {
-        const id = getSongId(song);
-        if (currentTab === 'favs' && !favorites.has(id)) return false;
-
-        if (selectedDecade && getDecade(song.year) !== selectedDecade) return false;
-        if (selectedLang && (song.language || '').trim() !== selectedLang) return false;
-        if (selectedGenre && (song.genre || '').trim() !== selectedGenre) return false;
-        if (selectedDuet === 'duet' && !song.duet) return false;
-        if (selectedDuet === 'solo' && song.duet) return false;
-
-        if (query) {
-          const haystack = `${song.title} ${song.artist} ${song.year || ''}`.toLowerCase();
-          if (!haystack.includes(query)) return false;
-        }
-
-        return true;
-      });
-
-      renderLimit = 100;
-      renderSongs(true);
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
+      if (isQueueCollapsed) toggleQueuePanel();
+}
+function removeFromQueue(queueIndex) {
+localQueue.splice(queueIndex, 1);
+saveQueue();
+renderQueueBox();
+renderBrowse(false);
+}
+function moveQueueItem(index, direction) {
+const targetIndex = index + direction;
+if (targetIndex < 0 || targetIndex >= localQueue.length) return;
+const temp = localQueue[index];
+localQueue[index] = localQueue[targetIndex];
+localQueue[targetIndex] = temp;
+saveQueue();
+renderQueueBox();
+}
+function getDecade(yearStr) {
+const match = String(yearStr || '').match(/\b(19\d{2}|20\d{2})\b/);
+if (!match) return '';
+return ${Math.floor(parseInt(match[1], 10) / 10) * 10}s;
+}
+function populateDropdowns(songs) {
+const decades = [...new Set(songs.map(s => getDecade(s.year)).filter(Boolean))].sort();
+const languages = [...new Set(songs.map(s => (s.language || '').trim()).filter(Boolean))].sort();
+const genres = [...new Set(songs.map(s => (s.genre || '').trim()).filter(Boolean))].sort();
+decades.forEach(d => decadeFilter.add(new Option(d, d)));
+languages.forEach(l => languageFilter.add(new Option(l, l)));
+genres.forEach(g => genreFilter.add(new Option(g, g)));
+}
+function applyFilters() {
+const query = searchInput.value.trim().toLowerCase();
+const selectedDecade = decadeFilter.value;
+const selectedLang = languageFilter.value;
+const selectedGenre = genreFilter.value;
+const selectedDuet = duetFilter.value;
+clearSearch.style.display = query ? 'block' : 'none';
+filteredSongs = allSongs.filter(song => {
+if (selectedDecade && getDecade(song.year) !== selectedDecade) return false;
+if (selectedLang && (song.language || '').trim() !== selectedLang) return false;
+if (selectedGenre && (song.genre || '').trim() !== selectedGenre) return false;
+if (selectedDuet === 'duet' && !song.duet) return false;
+if (selectedDuet === 'solo' && song.duet) return false;
+if (query) {
+const haystack = ${song.title} ${song.artist} ${song.year || ''}.toLowerCase();
+if (!haystack.includes(query)) return false;
+}
+return true;
+});
+renderLimit = 100;
+renderBrowse(true);
+}
+function escapeHtml(str) {
+return String(str || '')
+.replace(/&/g, '&')
+.replace(/</g, '<')
 .replace(/>/g, '>')
 .replace(/"/g, '"');
 }
-function renderSongs(resetScroll) {
+function renderQueueBox() {
+queueCountEl.textContent = localQueue.length;
+if (localQueue.length === 0) {
+queueBodyEl.innerHTML = <div class="queue-empty">Queue is empty. Tap <strong>+ Queue</strong> on any song below!</div>;
+return;
+}
+queueBodyEl.innerHTML = localQueue.map((item, idx) => <div class="queue-item"> <div class="song-info"> <div class="song-title">${idx + 1}. ${escapeHtml(item.title)}</div> <div class="song-artist">${escapeHtml(item.artist)}</div> <div class="song-meta"> ${item.year ?${escapeHtml(item.year)}: ''} ${item.duet ?Duet: ''} </div> </div> <div class="queue-controls"> <button class="icon-btn" onclick="moveQueueItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} aria-label="Move up">▲</button> <button class="icon-btn" onclick="moveQueueItem(${idx}, 1)" ${idx === localQueue.length - 1 ? 'disabled' : ''} aria-label="Move down">▼</button> <button class="icon-btn remove" onclick="removeFromQueue(${idx})" aria-label="Remove song">✕</button> </div> </div>).join('');
+}
+function renderBrowse(resetScroll) {
 resultCountEl.textContent = ${filteredSongs.length.toLocaleString()} songs;
 if (filteredSongs.length === 0) {
-songListEl.innerHTML = <div class="empty-state">${ currentTab === 'favs' ? 'Your queue is empty. Tap the ★ next to any song to save it here.' : 'No matching songs found.' }</div>;
+songListEl.innerHTML = <div class="empty-state">No matching songs found.</div>;
 loadMoreBtn.style.display = 'none';
 return;
 }
+const queuedSet = new Set(localQueue.map(q => ${q.artist}:::${q.title}.toLowerCase()));
 const slice = filteredSongs.slice(0, renderLimit);
-songListEl.innerHTML = slice.map(song => {
-const id = getSongId(song);
-const isFav = favorites.has(id);
+songListEl.innerHTML = slice.map((song, idx) => {
+const isQueued = queuedSet.has(${song.artist}:::${song.title}.toLowerCase());
 const badges = [];
 if (song.year) badges.push(<span class="badge">${escapeHtml(song.year)}</span>);
 if (song.language) badges.push(<span class="badge">${escapeHtml(song.language)}</span>);
 if (song.genre) badges.push(<span class="badge">${escapeHtml(song.genre)}</span>);
 if (song.duet) badges.push(<span class="badge duet">Duet</span>);
-return <div class="song-card"> <div class="song-info"> <div class="song-title">${escapeHtml(song.title)}</div> <div class="song-artist">${escapeHtml(song.artist)}</div> ${badges.length ?${badges.join('')}: ''} </div> <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite('${id.replace(/'/g, "\\'")}')" aria-label="Save to queue"> ${isFav ? '★' : '☆'} </button> </div>;
+return <div class="song-card"> <div class="song-info"> <div class="song-title">${escapeHtml(song.title)}</div> <div class="song-artist">${escapeHtml(song.artist)}</div> ${badges.length ?${badges.join('')}: ''} </div> <button class="add-btn ${isQueued ? 'in-queue' : ''}" onclick="addToQueue(${idx})"> ${isQueued ? '★ Queued' : '+ Queue'} </button> </div>;
 }).join('');
 loadMoreBtn.style.display = filteredSongs.length > renderLimit ? 'block' : 'none';
 if (resetScroll) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -423,22 +511,22 @@ genreFilter.addEventListener('change', applyFilters);
 duetFilter.addEventListener('change', applyFilters);
 loadMoreBtn.addEventListener('click', () => {
 renderLimit += 100;
-renderSongs(false);
+renderBrowse(false);
 });
-// Load songs.json (cache-busted so GitHub Pages updates show immediately)
+// Render saved queue immediately, then load songs.json
+renderQueueBox();
 fetch(songs.json?v=${Date.now()})
 .then(res => {
-if (!res.ok) throw new Error('Failed to load songs.json');
+if (!res.ok) throw new Error(HTTP ${res.status});
 return res.json();
 })
 .then(data => {
 allSongs = data;
 populateDropdowns(allSongs);
-updateFavCount();
 applyFilters();
 })
 .catch(err => {
 resultCountEl.textContent = 'Error';
-songListEl.innerHTML = <div class="empty-state">Could not load <strong>songs.json</strong>. Make sure it is in the same folder as index.html.</div>;
+songListEl.innerHTML = <div class="empty-state">Could not load <strong>songs.json</strong> (${escapeHtml(err.message)}). Make sure <code>songs.json</code> is in the same GitHub folder as <code>index.html</code>.</div>;
 console.error(err);
 });
