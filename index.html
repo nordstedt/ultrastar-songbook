@@ -493,7 +493,6 @@
         order: maxOrder + 100
       };
 
-      // Optimistic UI update so tap feels instant
       sharedQueue.push(Object.assign({ key: 'temp_' + Date.now() }, newEntry));
       renderQueueBox();
       renderBrowse(false);
@@ -513,8 +512,12 @@
       }
     }
 
-    async function removeFromQueue(key) {
-      sharedQueue = sharedQueue.filter(item => item.key !== key);
+    async function removeFromQueueByIndex(idx) {
+      const item = sharedQueue[idx];
+      if (!item) return;
+      const key = item.key;
+
+      sharedQueue.splice(idx, 1);
       renderQueueBox();
       renderBrowse(false);
 
@@ -635,7 +638,7 @@
             '<div class="queue-controls">' +
               '<button class="icon-btn" onclick="moveQueueItem(' + idx + ', -1)" ' + (idx === 0 ? 'disabled' : '') + ' aria-label="Move up">▲</button>' +
               '<button class="icon-btn" onclick="moveQueueItem(' + idx + ', 1)" ' + (idx === sharedQueue.length - 1 ? 'disabled' : '') + ' aria-label="Move down">▼</button>' +
-              '<button class="icon-btn remove" onclick="removeFromQueue('' + item.key + '')" aria-label="Remove song">✕</button>' +
+              '<button class="icon-btn remove" onclick="removeFromQueueByIndex(' + idx + ')" aria-label="Remove song">✕</button>' +
             '</div>' +
           '</div>'
         );
@@ -697,11 +700,9 @@
       renderBrowse(false);
     });
 
-    // Start live Firebase queue sync immediately and poll every 2.5s
     fetchLiveQueue();
     setInterval(fetchLiveQueue, 2500);
 
-    // Load songs.json
     fetch('songs.json?v=' + Date.now())
       .then(res => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
