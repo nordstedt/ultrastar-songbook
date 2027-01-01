@@ -17,7 +17,7 @@
 <nav class="bottomnav" id="mobileNav" aria-label="Mobile navigation"></nav>
 <div id="toast" class="toast" role="status" hidden><span id="toastMessage"></span><button id="undo" hidden>Undo</button></div>
 <input id="catalogFile" type="file" accept=".json,application/json" hidden>
-<dialog id="profileDialog"><h2>What should we call you?</h2><p>A name is optional. Your favorites stay attached to your anonymous identity.</p><form id="profileForm"><div class="form-row"><label for="newName">Your singer name</label><input id="newName" type="text" maxlength="40" placeholder="Leave blank to use Guest"></div><div class="dialog-buttons"><button type="button" class="quiet-btn" data-close="profileDialog">Cancel</button><button class="primary" type="submit">Save name</button></div></form></dialog>
+<dialog id="profileDialog"><h2>What should we call you?</h2><p>A name is optional. Changing it updates your active requests. Your favorites stay with you.</p><form id="profileForm"><div class="form-row"><label for="newName">Your singer name</label><input id="newName" type="text" maxlength="40" placeholder="Leave blank to use Guest"></div><div class="dialog-buttons"><button type="button" class="quiet-btn" data-close="profileDialog">Cancel</button><button class="primary" type="submit">Save name</button></div></form></dialog>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -67,7 +67,8 @@ let backend=null,connected=false,partyReady=false,guestName="Guest";
 const pendingSongs=new Set(),pendingFavorites=new Set();
 function renderProfile(){const p=profile();$("profileName").textContent=p.name;$("avatar").textContent=p.name.slice(0,1).toUpperCase()}
 $("profileBtn").onclick=()=>{$("newName").value=profile().customName;$("profileDialog").showModal()};
-$("profileForm").onsubmit=async e=>{e.preventDefault();if(!backend){toast("Connection not ready");return}try{await backend.name($("newName").value.trim());$("profileDialog").close()}catch(ex){toast("Name not saved: "+ex.message)}};
+let savingName=false;
+$("profileForm").onsubmit=async e=>{e.preventDefault();if(savingName)return;if(!backend){toast("Connection not ready");return}savingName=true;try{await backend.name($("newName").value.trim());$("profileDialog").close()}catch(ex){toast("Name update not confirmed: "+ex.message)}finally{savingName=false}};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 async function toggleFavorite(songId){if(!backend||pendingFavorites.has(songId)){if(!backend)toast("Favorites connection not ready");return}pendingFavorites.add(songId);try{const yes=profile().favorites.includes(songId);await backend.favorite(songId,!yes);toast(yes?"Removed from favorites":"Saved to favorites")}catch(e){toast("Favorite not saved: "+e.message)}finally{pendingFavorites.delete(songId)}}
 function renderFavorites(){const p=profile(),list=p.favorites.map(x=>byID.get(x)).filter(Boolean);$("favSubtitle").textContent="Your saved songs, "+p.name+".";$("favCount").textContent=list.length+" saved "+(list.length===1?"song":"songs");$("favList").replaceChildren();for(let s of list)$("favList").append(songNode(s));if(!list.length)$("favList").append(empty("Make it yours","Tap the heart beside any song to save it here."))}
@@ -84,7 +85,7 @@ if(window.matchMedia?.("(max-width:650px)").matches){$("filterBlock").classList.
 $("connection").textContent="Loading…";$("resultsCount").textContent="Loading songs…";
 async function connect(){
  try{let r=await fetch("./songs.json",{cache:"no-cache"});if(!r.ok)throw Error("Verified songs.json missing");loadCatalog(await r.json(),"Verified catalog")}catch(e){$("resultsCount").textContent=e.message;return}
- try{const mod=await import("./firebase_live.mjs");backend=await mod.connect({
+ try{const mod=await import("./firebase_live.mjs?v=2.0.1");backend=await mod.connect({
    connection:(online,ready)=>{connected=online;partyReady=ready;$("connection").textContent=online?(ready?"Party connected":"Browse only"):"Offline"},
    guest:(name)=>{guestName=name;profile().name=profile().customName||guestName;renderProfile()},
    personal:(p)=>{guestName=p.guestName||guestName;state.identity={customName:p.name,name:p.name||guestName,favorites:p.favorites};renderProfile();renderAll()},

@@ -4,11 +4,15 @@ export function history(s){return Object.values(s?.requests||{}).filter(q=>q.sta
 export function guest(s,uid){let n=clone(s);n.guests=n.guests||{};if(!n.guests[uid]){n.guestSequence=(n.guestSequence||0)+1;n.guests[uid]=n.guestSequence}return n}
 export function operation(s,op,now){
  let n=clone(s);n.requests=n.requests||{};let r=n.requests,q=r[op.id],queue=active(n),index=queue.findIndex(x=>x.id===op.id);
- if(op.kind==="add"){
+ if(op.kind==="rename"){
+   if(!op.uid||typeof op.singer!=="string"||!op.singer.trim()||op.singer.length>40)throw Error("Invalid singer name");
+   n.singerNames=n.singerNames||{};n.singerNames[op.uid]=op.singer;
+   for(const q of queue)if(q.ownerUid===op.uid)q.singer=op.singer;
+ }else if(op.kind==="add"){
    if(q)return n;
    if(queue.length>=300)throw Error("Queue is full");
-   if(!op.song||!op.singer||op.singer.length>40)throw Error("Invalid request");
-   r[op.id]={id:op.id,songId:op.song.id,artist:op.song.artist,title:op.song.title,singer:op.singer,addedAt:now,position:queue.length?queue[queue.length-1].position+1:0,status:"queued"};
+   if(!op.uid||!op.song||!op.singer||op.singer.length>40)throw Error("Invalid request");
+   r[op.id]={id:op.id,songId:op.song.id,artist:op.song.artist,title:op.song.title,ownerUid:op.uid,singer:n.singerNames?.[op.uid]||op.singer,addedAt:now,position:queue.length?queue[queue.length-1].position+1:0,status:"queued"};
  }else if(op.kind==="undo"){
    if(!q||!["performed","cancelled"].includes(q.status)||now-q.removedAt>30000||now<q.removedAt)throw Error("Undo expired or request changed");
    q.status="queued";delete q.removedAt;delete q.performedAt;delete q.method;
