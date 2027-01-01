@@ -1,7 +1,7 @@
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,setPersistence,browserLocalPersistence,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getDatabase,ref,onValue,runTransaction,set,remove} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-import {active,history,guest,operation} from "./queue_core.mjs?v=2.0.1";
+import {active,history,guest,operation,DuplicateRequestError} from "./queue_core.mjs?v=2.0.3";
 export async function connect(callbacks){
  const cfg=await fetch("./firebase_config.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("Firebase configuration missing");return r.json()});
  if(!cfg.apiKey||cfg.apiKey.startsWith("REPLACE")||!cfg.databaseURL||!cfg.projectId||!cfg.appId)throw Error("Firebase configuration is not installed");
@@ -39,10 +39,18 @@ export async function connect(callbacks){
  }else callbacks.connection(connected,false);
  return {
    canQueue:()=>connected&&roomActive&&roomLoaded,
+   owns:q=>q.ownerUid===uid,
    async queue(op){if(!stateRef||!connected||!roomActive||!roomLoaded)throw Error("Party is offline or not joined");
      const now=Date.now()+offset;
-     const result=await runTransaction(stateRef,current=>{if(!current)return;return operation(current,{...op,uid},now)},{applyLocally:false});
-     if(!result.committed)throw Error("Request not committed");return true
+     let duplicate=false;
+     const result=await runTransaction(stateRef,current=>{
+       duplicate=false;
+       if(!current)return;
+       try{return operation(current,{...op,uid},now)}
+       catch(e){if(e instanceof DuplicateRequestError){duplicate=true;return undefined}throw e}
+     },{applyLocally:false});
+     if(!result.committed){if(duplicate)throw new DuplicateRequestError();throw Error("Request not committed")}
+     return true
    },
    async name(name){
      if(!connected)throw Error("Offline");
